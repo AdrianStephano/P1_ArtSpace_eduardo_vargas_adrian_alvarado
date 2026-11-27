@@ -34,7 +34,7 @@ fun Galeria() {
 fun BarraTitulo(){}
 
 @Composable
-fun MarcoTitulo(){}
+fun MarcoImagen(){}
 
 
 //ADRIAN : InfoImagen y PanelBotones
