@@ -23,7 +23,29 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun Galeria() {  }
+fun Galeria() {
+    //EDUARDO: Arrays y Estado principal
+    //AMBOS: Llamadas a los componentes
+}
+
+//Eduardo: BarraTitulo() y MarcoImagen()
+
+@Composable
+fun BarraTitulo(){}
+
+@Composable
+fun MarcoTitulo(){}
+
+
+//ADRIAN : InfoImagen y PanelBotones
+
+@Composable
+fun InfoImagen(){}
+
+@Composable
+fun PanelBotones(){}
+
+
 
 @Preview(showBackground = true)
 @Composable
