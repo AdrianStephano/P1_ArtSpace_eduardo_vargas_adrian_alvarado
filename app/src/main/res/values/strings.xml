@@ -11,7 +11,7 @@
     <string name="foto_3_titulo">Cristo Redentor</string>
     <string name="foto_3_descripcion">Estatua del Cristo Redentor</string>
 
-    <string name="foto_4_titulo">Macchu Picchu</string>
+    <string name="foto_4_titulo">Machu Picchu</string>
     <string name="foto_4_descripcion">Ruinas de Machu Picchu</string>
 
     <string name="foto_5_titulo">Gran Muralla China</string>
@@ -27,4 +27,8 @@
     <string name="boton_anterior">Anterior</string>
     <string name="boton_siguiente">Siguiente</string>
     <string name="boton_ultima">Última</string>
+
+    <!-- Textos formateados para InfoImagen -->
+    <string name="titulo_con_anyo">%s (%d)</string>
+    <string name="contador_imagen">Imagen %d/%d</string>
 </resources>
