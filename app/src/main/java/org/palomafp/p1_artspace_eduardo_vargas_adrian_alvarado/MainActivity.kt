@@ -40,10 +40,14 @@ fun MarcoImagen(){}
 //ADRIAN : InfoImagen y PanelBotones
 
 @Composable
-fun InfoImagen(){}
+fun InfoImagen() {
+
+}
 
 @Composable
-fun PanelBotones(){}
+fun PanelBotones() {
+
+}
 
 
 
