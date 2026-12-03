@@ -8,6 +8,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
 import org.palomafp.p1_artspace_eduardo_vargas_adrian_alvarado.ui.theme.P1_ArtSpace_eduardo_vargas_adrian_alvaradoTheme
@@ -21,6 +22,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
 import androidx.compose.runtime.remember
@@ -39,7 +41,9 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             P1_ArtSpace_eduardo_vargas_adrian_alvaradoTheme {
-                Galeria()
+                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+                    Galeria(modifier = Modifier.padding(innerPadding))
+                }
             }
         }
     }
@@ -80,7 +84,7 @@ fun Galeria(modifier:Modifier=Modifier) {
     }
     //AMBOS: Llamadas a los componentes
     Column(
-        modifier=modifier.fillMaxSize().padding(16.dp),
+        modifier=modifier.fillMaxSize(),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ){
@@ -116,7 +120,21 @@ fun Galeria(modifier:Modifier=Modifier) {
 
 @Composable
 fun BarraTitulo(titulo:String,modifier:Modifier=Modifier){
-    
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .background(MaterialTheme.colorScheme.secondaryContainer)
+            .padding(vertical = 16.dp, horizontal = 16.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            text = titulo,
+            style = MaterialTheme.typography.titleLarge,
+            fontWeight = FontWeight.Bold,
+            textAlign = TextAlign.Center,
+            color = MaterialTheme.colorScheme.onSecondaryContainer
+        )
+    }
 }
 
 @Composable
