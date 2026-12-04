@@ -7,6 +7,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -284,7 +285,7 @@ fun BotonGaleria(
     Button(
         onClick = onClick,
         shape = RoundedCornerShape(8.dp),
-        // Imprescindible: con el padding por defecto (24 dp por lado) el texto no cabe en 4 botones
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.onSecondaryContainer),
         contentPadding = PaddingValues(horizontal = 4.dp, vertical = 8.dp),
         modifier = modifier
     ) {
@@ -292,7 +293,8 @@ fun BotonGaleria(
             text = stringResource(textoRes),
             fontSize = 12.sp,
             fontWeight = FontWeight.Bold,
-            maxLines = 1
+            maxLines = 1,
+            fontFamily= FontFamily.Serif
         )
     }
 }
@@ -300,26 +302,6 @@ fun BotonGaleria(
 @Preview(showBackground = true, name = "Modo Claro")
 @Composable
 fun GaleriaPreview() {
-    P1_ArtSpace_eduardo_vargas_adrian_alvaradoTheme {
-        Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-            Galeria(modifier = Modifier.padding(innerPadding))
-        }
-    }
-}
-
-@Preview(showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES, name = "Modo Oscuro")
-@Composable
-fun GaleriaDarkPreview() {
-    P1_ArtSpace_eduardo_vargas_adrian_alvaradoTheme {
-        Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-            Galeria(modifier = Modifier.padding(innerPadding))
-        }
-    }
-}
-
-@Preview(showBackground = true, device = "spec:width=1280dp,height=800dp,dpi=240", name = "Tablet")
-@Composable
-fun GaleriaTabletPreview() {
     P1_ArtSpace_eduardo_vargas_adrian_alvaradoTheme {
         Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
             Galeria(modifier = Modifier.padding(innerPadding))
