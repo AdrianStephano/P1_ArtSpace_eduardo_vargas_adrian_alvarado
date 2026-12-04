@@ -102,8 +102,7 @@ fun Galeria(modifier: Modifier = Modifier) {
         stringResource(R.string.fecha_construccion_taj_mahal),
         stringResource(R.string.fecha_construccion_cristo_redentor)
     )
-    // Las descripciones no se ven en pantalla, se usan como contentDescription de la imagen
-    // para que TalkBack pueda describir la foto a personas con discapacidad visual.
+
     val descripcionesFotos = arrayOf(
         R.string.foto_1_descripcion,
         R.string.foto_2_descripcion,
@@ -174,7 +173,7 @@ fun Galeria(modifier: Modifier = Modifier) {
             )
         }
 
-        // Bloque inferior: en móvil, mismo ancho que en el PDF de la práctica; e tablet, más grande.
+        // Bloque inferior: en móvil, mismo ancho que en el PDF de la práctica; y tablet, más grande.
         // Navegación: Primera = 0 y Última = total - 1 (el último índice, no el total).
         // Anterior y Siguiente son circulares: desde la primera foto, "Anterior" salta a la
         // última, y desde la última, "Siguiente" vuelve a la primera. Se logra con un if
