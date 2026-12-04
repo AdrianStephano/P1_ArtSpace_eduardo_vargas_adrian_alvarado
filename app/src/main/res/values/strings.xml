@@ -1,9 +1,9 @@
 <resources>
     <string name="app_name">P1_ArtSpace_eduardo_vargas_adrian_alvarado</string>
-    <string name="galeria_titulo">Galeria Eduardo y Adrian</string>
+    <string name="galeria_titulo">Galería de Eduardo y Adrián</string>
     <!--titulos y descripciones de la galeria de fotos -->
     <string name="foto_1_titulo">Chichén Itzá</string>
-    <string name="foto_1_descripcion">Templo de Kukulkán en Chichén Itzá</string>
+    <string name="foto_1_descripcion">Templo de Kukulcán en Chichén Itzá</string>
 
     <string name="foto_2_titulo">Coliseo de Roma</string>
     <string name="foto_2_descripcion">Anfiteatro del Coliseo de Roma</string>
@@ -29,6 +29,6 @@
     <string name="boton_ultima">Última</string>
 
     <!-- Textos formateados para InfoImagen -->
-    <string name="titulo_con_anyo">%s (%d)</string>
+    <string name="titulo_con_anyo">%1$s\n(%2$s)</string>
     <string name="contador_imagen">Imagen %d/%d</string>
 </resources>

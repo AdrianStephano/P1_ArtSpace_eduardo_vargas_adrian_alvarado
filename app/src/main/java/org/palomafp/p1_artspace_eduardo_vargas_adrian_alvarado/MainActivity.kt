@@ -35,6 +35,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
@@ -70,7 +71,15 @@ fun Galeria(modifier: Modifier = Modifier) {
         R.string.foto_5_titulo,
         R.string.foto_6_titulo
     )
-    val anyos = arrayOf(600, 80, 1931, 1450, 221, 1653)
+    // Años como texto: permite indicar la era (d.C. / a.C.)
+    val anyos = arrayOf(
+        "año 600 d.C.",   // Chichén Itzá
+        "año 80 d.C.",    // Coliseo de Roma
+        "año 1931 d.C.",  // Cristo Redentor
+        "año 1450 d.C.",  // Machu Picchu
+        "año 221 a.C.",   // Muralla China
+        "año 1653 d.C."   // Taj Mahal
+    )
     val descripcionesFotos = arrayOf(
         R.string.foto_1_descripcion,
         R.string.foto_2_descripcion,
@@ -82,6 +91,9 @@ fun Galeria(modifier: Modifier = Modifier) {
 
     var indiceActual by remember { mutableStateOf(0) }
     val total = titulosFotos.size
+
+    // Pantalla ancha (tablet / móvil en horizontal) a partir de 600 dp
+    val pantallaAncha = LocalConfiguration.current.screenWidthDp >= 600
 
     val imagen = when (indiceActual) {
         0 -> R.drawable.chichen_itza
@@ -103,8 +115,7 @@ fun Galeria(modifier: Modifier = Modifier) {
             titulo = stringResource(R.string.galeria_titulo)
         )
 
-        // Bloque central: foto + info, centrados en el espacio disponible.
-        // La foto y la info miden lo mismo en móvil y en tablet (300 dp).
+        // Bloque central: foto + info, centrados en el espacio disponible
         Column(
             modifier = Modifier
                 .weight(1f)
@@ -126,8 +137,9 @@ fun Galeria(modifier: Modifier = Modifier) {
             )
         }
 
-        // Bloque inferior: botones fijos en la base, con el mismo ancho que la foto
+        // Bloque inferior: en móvil, mismo ancho que la foto; en pantalla ancha, más grande
         PanelBotones(
+            pantallaAncha = pantallaAncha,
             onPrimera = { indiceActual = 0 },
             onAnterior = {
                 indiceActual = if (indiceActual == 0) total - 1 else indiceActual - 1
@@ -162,7 +174,7 @@ fun BarraTitulo(titulo: String, modifier: Modifier = Modifier) {
                 color = MaterialTheme.colorScheme.onSecondaryContainer
             )
         }
-        // Línea de separación bajo el título (sustituye al Divider)
+        // Línea de separación bajo el título
         Box(
             modifier = Modifier
                 .fillMaxWidth()
@@ -201,7 +213,7 @@ fun MarcoImagen(
 @Composable
 fun InfoImagen(
     tituloRes: Int,
-    anyo: Int,
+    anyo: String,
     indiceActual: Int,
     total: Int,
     modifier: Modifier = Modifier
@@ -222,7 +234,7 @@ fun InfoImagen(
         ) {
             Text(
                 text = stringResource(R.string.titulo_con_anyo, tituloTexto, anyo),
-                fontSize = 20.sp,
+                fontSize = 16.sp,
                 fontWeight = FontWeight.Bold,
                 fontFamily = FontFamily.Serif,
                 textAlign = TextAlign.Center,
@@ -232,7 +244,8 @@ fun InfoImagen(
             Text(
                 text = stringResource(R.string.contador_imagen, indiceActual + 1, total),
                 fontSize = 14.sp,
-                fontFamily = FontFamily.Monospace,
+                fontWeight = FontWeight.Bold,
+                fontFamily = FontFamily.Serif,
                 color = MaterialTheme.colorScheme.onSecondaryContainer
             )
         }
@@ -241,57 +254,71 @@ fun InfoImagen(
 
 @Composable
 fun PanelBotones(
+    pantallaAncha: Boolean,
     onPrimera: () -> Unit,
     onAnterior: () -> Unit,
     onSiguiente: () -> Unit,
     onUltima: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    // Móvil: 300 dp (alineado con la foto). Pantalla ancha: 440 dp, ni cortos ni larguísimos.
+    val anchoPanel = if (pantallaAncha) 440.dp else 300.dp
+    val separacion = if (pantallaAncha) 8.dp else 4.dp
+
     Row(
-        modifier = modifier.width(300.dp),
-        horizontalArrangement = Arrangement.spacedBy(4.dp)
+        modifier = modifier.width(anchoPanel),
+        horizontalArrangement = Arrangement.spacedBy(separacion)
     ) {
         BotonGaleria(
             textoRes = R.string.boton_primera,
+            pantallaAncha = pantallaAncha,
             onClick = onPrimera,
             modifier = Modifier.weight(1f)
         )
         BotonGaleria(
             textoRes = R.string.boton_anterior,
+            pantallaAncha = pantallaAncha,
             onClick = onAnterior,
             modifier = Modifier.weight(1f)
         )
         BotonGaleria(
             textoRes = R.string.boton_siguiente,
+            pantallaAncha = pantallaAncha,
             onClick = onSiguiente,
             modifier = Modifier.weight(1f)
         )
         BotonGaleria(
             textoRes = R.string.boton_ultima,
+            pantallaAncha = pantallaAncha,
             onClick = onUltima,
             modifier = Modifier.weight(1f)
         )
     }
 }
 
-// Botón reutilizable para no repetir el mismo código cuatro veces
+// Botón reutilizable: en pantalla ancha es más alto y con letra más grande
 @Composable
 fun BotonGaleria(
     textoRes: Int,
+    pantallaAncha: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Button(
         onClick = onClick,
         shape = RoundedCornerShape(8.dp),
-        // Imprescindible: con el padding por defecto (24 dp por lado) el texto no cabe en 4 botones
-        contentPadding = PaddingValues(horizontal = 4.dp, vertical = 8.dp),
+        // Con el padding por defecto (24 dp por lado) el texto no cabe en 4 botones
+        contentPadding = PaddingValues(
+            horizontal = 4.dp,
+            vertical = if (pantallaAncha) 14.dp else 8.dp
+        ),
         modifier = modifier
     ) {
         Text(
             text = stringResource(textoRes),
-            fontSize = 12.sp,
+            fontSize = if (pantallaAncha) 15.sp else 12.sp,
             fontWeight = FontWeight.Bold,
+            fontFamily = FontFamily.Serif,
             maxLines = 1
         )
     }
