@@ -6,6 +6,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -68,7 +69,8 @@ fun Galeria(modifier: Modifier = Modifier) {
         R.string.foto_3_titulo,
         R.string.foto_4_titulo,
         R.string.foto_5_titulo,
-        R.string.foto_6_titulo
+        R.string.foto_6_titulo,
+        R.string.foto_7_titulo
     )
     // Años como texto: permite indicar la era (d.C. / a.C.)
     val anyos = arrayOf(
@@ -77,7 +79,8 @@ fun Galeria(modifier: Modifier = Modifier) {
         "año 1931 d.C.",  // Cristo Redentor
         "año 1450 d.C.",  // Machu Picchu
         "año 221 a.C.",   // Muralla China
-        "año 1653 d.C."   // Taj Mahal
+        "año 1653 d.C.",  // Taj Mahal
+        "año 312 a.C."    // Petra
     )
     val descripcionesFotos = arrayOf(
         R.string.foto_1_descripcion,
@@ -85,7 +88,8 @@ fun Galeria(modifier: Modifier = Modifier) {
         R.string.foto_3_descripcion,
         R.string.foto_4_descripcion,
         R.string.foto_5_descripcion,
-        R.string.foto_6_descripcion
+        R.string.foto_6_descripcion,
+        R.string.foto_7_descripcion
     )
 
     var indiceActual by remember { mutableStateOf(0) }
@@ -100,7 +104,8 @@ fun Galeria(modifier: Modifier = Modifier) {
         2 -> R.drawable.cristo_redentor
         3 -> R.drawable.machu_picchu
         4 -> R.drawable.muralla_china
-        else -> R.drawable.taj_mahal
+        5 -> R.drawable.taj_mahal
+        else -> R.drawable.petra
     }
 
     Column(
@@ -305,6 +310,7 @@ fun BotonGaleria(
 ) {
     Button(
         onClick = onClick,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.onSecondaryContainer),
         shape = RoundedCornerShape(8.dp),
         // Con el padding por defecto (24 dp por lado) el texto no cabe en 4 botones
         contentPadding = PaddingValues(
