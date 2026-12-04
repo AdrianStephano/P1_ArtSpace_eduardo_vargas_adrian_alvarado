@@ -2,7 +2,6 @@
 
 package org.palomafp.p1_artspace_eduardo_vargas_adrian_alvarado
 
-import android.content.res.Configuration
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -75,13 +74,13 @@ fun Galeria(modifier: Modifier = Modifier) {
     )
     // Años como texto: permite indicar la era (d.C. / a.C.)
     val anyos = arrayOf(
-        "siglo V a.C. - siglo XVI d.C.",   // Muralla China
-        "año 312 a.C.",   // Petra
-        "año 80 d.C.",    // Coliseo de Roma
-        "año 600 d.C.",   // Chichén Itzá
-        "año 1450 d.C.",  // Machu Picchu
-        "año 1653 d.C.",  // Taj Mahal
-        "año 1931 d.C."   // Cristo Redentor
+        stringResource(R.string.fecha_construccion_muralla_china),   // Muralla China
+        stringResource(R.string.fecha_construccion_petra),   // Petra
+        stringResource(R.string.fecha_construccion_coliseo_romano),    // Coliseo de Roma
+        stringResource(R.string.fecha_construccion_chichen_itza),   // Chichén Itzá
+        stringResource(R.string.fecha_construccion_machu_picchu),  // Machu Picchu
+        stringResource(R.string.fecha_construccion_taj_mahal),  // Taj Mahal
+        stringResource(R.string.fecha_construccion_cristo_redentor)   // Cristo Redentor
     )
     val descripcionesFotos = arrayOf(
         R.string.foto_1_descripcion,
@@ -333,26 +332,6 @@ fun BotonGaleria(
 @Preview(showBackground = true, name = "Modo Claro")
 @Composable
 fun GaleriaPreview() {
-    P1_ArtSpace_eduardo_vargas_adrian_alvaradoTheme {
-        Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-            Galeria(modifier = Modifier.padding(innerPadding))
-        }
-    }
-}
-
-@Preview(showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES, name = "Modo Oscuro")
-@Composable
-fun GaleriaDarkPreview() {
-    P1_ArtSpace_eduardo_vargas_adrian_alvaradoTheme {
-        Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-            Galeria(modifier = Modifier.padding(innerPadding))
-        }
-    }
-}
-
-@Preview(showBackground = true, device = "spec:width=1280dp,height=800dp,dpi=240", name = "Tablet")
-@Composable
-fun GaleriaTabletPreview() {
     P1_ArtSpace_eduardo_vargas_adrian_alvaradoTheme {
         Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
             Galeria(modifier = Modifier.padding(innerPadding))
