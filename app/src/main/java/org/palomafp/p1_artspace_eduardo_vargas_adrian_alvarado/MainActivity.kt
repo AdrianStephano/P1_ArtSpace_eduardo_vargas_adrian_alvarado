@@ -75,13 +75,13 @@ fun Galeria(modifier: Modifier = Modifier) {
     )
     // Años como texto: permite indicar la era (d.C. / a.C.)
     val anyos = arrayOf(
-        "año 600 d.C.",   // Chichén Itzá
+        "siglo V a.C. - siglo XVI d.C.",   // Muralla China
+        "año 312 a.C.",   // Petra
         "año 80 d.C.",    // Coliseo de Roma
-        "año 1931 d.C.",  // Cristo Redentor
+        "año 600 d.C.",   // Chichén Itzá
         "año 1450 d.C.",  // Machu Picchu
-        "año 221 a.C.",   // Muralla China
         "año 1653 d.C.",  // Taj Mahal
-        "año 312 a.C."    // Petra
+        "año 1931 d.C."   // Cristo Redentor
     )
     val descripcionesFotos = arrayOf(
         R.string.foto_1_descripcion,
@@ -100,13 +100,13 @@ fun Galeria(modifier: Modifier = Modifier) {
     val pantallaAncha = LocalConfiguration.current.screenWidthDp >= 600
 
     val imagen = when (indiceActual) {
-        0 -> R.drawable.chichen_itza
-        1 -> R.drawable.coliseo_roma
-        2 -> R.drawable.cristo_redentor
-        3 -> R.drawable.machu_picchu
-        4 -> R.drawable.muralla_china
+        0 -> R.drawable.muralla_china
+        1 -> R.drawable.petra
+        2 -> R.drawable.coliseo_roma
+        3 -> R.drawable.chichen_itza
+        4 -> R.drawable.machu_picchu
         5 -> R.drawable.taj_mahal
-        else -> R.drawable.petra
+        else -> R.drawable.cristo_redentor
     }
 
     Column(
