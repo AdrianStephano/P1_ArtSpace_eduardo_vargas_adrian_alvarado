@@ -33,4 +33,11 @@
     <!-- Textos formateados para InfoImagen -->
     <string name="titulo_con_anyo">%1$s\n(%2$s)</string>
     <string name="contador_imagen">Imagen %d/%d</string>
+    <string name="fecha_construccion_muralla_china">siglo V a.C. - siglo XVI d.C.</string>
+    <string name="fecha_construccion_petra">año 312 a.C.</string>
+    <string name="fecha_construccion_coliseo_romano">año 80 d.C.</string>
+    <string name="fecha_construccion_chichen_itza">año 600 d.C.</string>
+    <string name="fecha_construccion_machu_picchu">año 1450 d.C.</string>
+    <string name="fecha_construccion_taj_mahal">año 1653 d.C.</string>
+    <string name="fecha_construccion_cristo_redentor">año 1931 d.C.</string>
 </resources>
