@@ -14,12 +14,16 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
 import org.palomafp.p1_artspace_eduardo_vargas_adrian_alvarado.ui.theme.P1_ArtSpace_eduardo_vargas_adrian_alvaradoTheme
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -54,10 +58,9 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun Galeria(modifier:Modifier=Modifier) {
-    //EDUARDO: Arrays y Estado principal
-
-    val titulosFotos=arrayOf(
+fun Galeria(modifier: Modifier = Modifier) {
+    // Arrays y Estado principal
+    val titulosFotos = arrayOf(
         R.string.foto_1_titulo,
         R.string.foto_2_titulo,
         R.string.foto_3_titulo,
@@ -65,8 +68,8 @@ fun Galeria(modifier:Modifier=Modifier) {
         R.string.foto_5_titulo,
         R.string.foto_6_titulo
     )
-    val anyos=arrayOf(600,80,1931,1450,221,1653)
-    val descripcionesFotos=arrayOf(
+    val anyos = arrayOf(600, 80, 1931, 1450, 221, 1653)
+    val descripcionesFotos = arrayOf(
         R.string.foto_1_descripcion,
         R.string.foto_2_descripcion,
         R.string.foto_3_descripcion,
@@ -75,38 +78,53 @@ fun Galeria(modifier:Modifier=Modifier) {
         R.string.foto_6_descripcion
     )
 
-    var indiceActual by remember{ mutableStateOf(0) }
-    val total=titulosFotos.size
+    var indiceActual by remember { mutableStateOf(0) }
+    val total = titulosFotos.size
 
-    val imagen=when(indiceActual){
+    val imagen = when (indiceActual) {
         0 -> R.drawable.chichen_itza
         1 -> R.drawable.coliseo_roma
         2 -> R.drawable.cristo_redentor
         3 -> R.drawable.machu_picchu
-        4 ->R.drawable.muralla_china
+        4 -> R.drawable.muralla_china
         else -> R.drawable.taj_mahal
     }
-    //AMBOS: Llamadas a los componentes
-    Column(
-        modifier=modifier.fillMaxSize().padding(bottom=16.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(16.dp)
-    ){
-        BarraTitulo(
-            titulo=stringResource(R.string.galeria_titulo)
-        )
-        MarcoImagen(
-            imagen=imagen,
-            descripciones=descripcionesFotos[indiceActual],
-            modifier=Modifier.weight(1f)
 
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .padding(bottom = 16.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.SpaceBetween
+    ) {
+        BarraTitulo(
+            titulo = stringResource(R.string.galeria_titulo)
         )
-        InfoImagen(
-            tituloRes = titulosFotos[indiceActual],
-            anyo = anyos[indiceActual],
-            indiceActual = indiceActual,
-            total = total
-        )
+
+        // Bloque central: Foto + Texto pegados entre sí
+        Column(
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxWidth()
+                .padding(vertical = 12.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
+        ) {
+            MarcoImagen(
+                imagen = imagen,
+                descripciones = descripcionesFotos[indiceActual],
+                modifier = Modifier.weight(1f, fill = false)
+            )
+            Spacer(modifier = Modifier.height(12.dp))
+            InfoImagen(
+                tituloRes = titulosFotos[indiceActual],
+                anyo = anyos[indiceActual],
+                indiceActual = indiceActual,
+                total = total
+            )
+        }
+
+        // Bloque inferior: Botones siempre fijos en la base
         PanelBotones(
             onPrimera = { indiceActual = 0 },
             onAnterior = {
@@ -118,13 +136,12 @@ fun Galeria(modifier:Modifier=Modifier) {
             onUltima = { indiceActual = total - 1 }
         )
     }
-
 }
 
 //Eduardo: BarraTitulo() y MarcoImagen()
 
 @Composable
-fun BarraTitulo(titulo:String,modifier:Modifier=Modifier){
+fun BarraTitulo(titulo: String, modifier: Modifier = Modifier) {
     Box(
         modifier = modifier
             .fillMaxWidth()
@@ -148,23 +165,21 @@ fun MarcoImagen(
     descripciones: Int,
     modifier: Modifier = Modifier
 ) {
-    Box(
+    Surface(
         modifier = modifier
-            .fillMaxWidth()
-            .padding(horizontal = 24.dp),
-        contentAlignment = Alignment.Center
+            .padding(horizontal = 24.dp)
+            .aspectRatio(1f),
+        shadowElevation = 8.dp,
+        color = MaterialTheme.colorScheme.surfaceVariant
     ) {
-        Surface(
-            shadowElevation = 8.dp,
-            color = MaterialTheme.colorScheme.surfaceVariant
-        ) {
-            Image(
-                painter = painterResource(id = imagen),
-                contentDescription = stringResource(id = descripciones),
-                contentScale = ContentScale.Fit,
-                modifier = Modifier.padding(20.dp)
-            )
-        }
+        Image(
+            painter = painterResource(id = imagen),
+            contentDescription = stringResource(id = descripciones),
+            contentScale = ContentScale.Crop,
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(16.dp)
+        )
     }
 }
 
@@ -191,17 +206,17 @@ fun InfoImagen(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(16.dp),
+                .padding(12.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text(
                 text = stringResource(R.string.titulo_con_anyo, tituloTexto, anyo),
-                fontSize = 20.sp,
+                fontSize = 18.sp,
                 fontWeight = FontWeight.Bold,
                 textAlign = TextAlign.Center,
                 color = MaterialTheme.colorScheme.onSecondaryContainer
             )
-            Spacer(modifier = Modifier.height(6.dp))
+            Spacer(modifier = Modifier.height(4.dp))
             Text(
                 text = stringResource(R.string.contador_imagen, indiceActual + 1, total),
                 fontSize = 14.sp,
@@ -219,45 +234,51 @@ fun PanelBotones(
     onUltima: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Column(
+    Row(
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = 24.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp)
+            .padding(horizontal = 16.dp),
+        horizontalArrangement = Arrangement.spacedBy(6.dp)
     ) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        Button(
+            onClick = onPrimera,
+            modifier = Modifier.weight(1f)
         ) {
-            Button(
-                onClick = onAnterior,
-                modifier = Modifier.weight(1f)
-            ) {
-                Text(text = stringResource(R.string.boton_anterior))
-            }
-            Button(
-                onClick = onSiguiente,
-                modifier = Modifier.weight(1f)
-            ) {
-                Text(text = stringResource(R.string.boton_siguiente))
-            }
+            Text(
+                text = stringResource(R.string.boton_primera),
+                fontSize = 11.sp,
+                maxLines = 1
+            )
         }
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        Button(
+            onClick = onAnterior,
+            modifier = Modifier.weight(1f)
         ) {
-            Button(
-                onClick = onPrimera,
-                modifier = Modifier.weight(1f)
-            ) {
-                Text(text = stringResource(R.string.boton_primera))
-            }
-            Button(
-                onClick = onUltima,
-                modifier = Modifier.weight(1f)
-            ) {
-                Text(text = stringResource(R.string.boton_ultima))
-            }
+            Text(
+                text = stringResource(R.string.boton_anterior),
+                fontSize = 11.sp,
+                maxLines = 1
+            )
+        }
+        Button(
+            onClick = onSiguiente,
+            modifier = Modifier.weight(1f)
+        ) {
+            Text(
+                text = stringResource(R.string.boton_siguiente),
+                fontSize = 11.sp,
+                maxLines = 1
+            )
+        }
+        Button(
+            onClick = onUltima,
+            modifier = Modifier.weight(1f)
+        ) {
+            Text(
+                text = stringResource(R.string.boton_ultima),
+                fontSize = 11.sp,
+                maxLines = 1
+            )
         }
     }
 }
