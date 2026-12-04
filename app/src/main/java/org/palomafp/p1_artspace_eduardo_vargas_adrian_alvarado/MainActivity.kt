@@ -2,7 +2,6 @@
 
 package org.palomafp.p1_artspace_eduardo_vargas_adrian_alvarado
 
-import android.content.res.Configuration
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -157,7 +156,7 @@ fun MarcoImagen(
     ) {
         Surface(
             shadowElevation = 8.dp,
-            color = MaterialTheme.colorScheme.surface
+            color = MaterialTheme.colorScheme.surfaceVariant
         ) {
             Image(
                 painter = painterResource(id = imagen),
