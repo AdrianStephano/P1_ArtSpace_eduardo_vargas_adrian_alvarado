@@ -2,26 +2,26 @@
     <string name="app_name">P1_ArtSpace_eduardo_vargas_adrian_alvarado</string>
     <string name="galeria_titulo">Galería de Eduardo y Adrián</string>
     <!--titulos y descripciones de la galeria de fotos -->
-    <string name="foto_1_titulo">Chichén Itzá</string>
-    <string name="foto_1_descripcion">Templo de Kukulcán en Chichén Itzá</string>
+    <string name="foto_1_titulo">Gran Muralla China</string>
+    <string name="foto_1_descripcion">Tramo de la Gran Muralla China</string>
 
-    <string name="foto_2_titulo">Coliseo de Roma</string>
-    <string name="foto_2_descripcion">Anfiteatro del Coliseo de Roma</string>
+    <string name="foto_2_titulo">Petra</string>
+    <string name="foto_2_descripcion">Fachada del Tesoro (Al-Khazneh), tallada en la roca rosada de Petra, Jordania</string>
 
-    <string name="foto_3_titulo">Cristo Redentor</string>
-    <string name="foto_3_descripcion">Estatua del Cristo Redentor</string>
+    <string name="foto_3_titulo">Coliseo de Roma</string>
+    <string name="foto_3_descripcion">Anfiteatro del Coliseo de Roma</string>
 
-    <string name="foto_4_titulo">Machu Picchu</string>
-    <string name="foto_4_descripcion">Ruinas de Machu Picchu</string>
+    <string name="foto_4_titulo">Chichén Itzá</string>
+    <string name="foto_4_descripcion">Templo de Kukulcán en Chichén Itzá</string>
 
-    <string name="foto_5_titulo">Gran Muralla China</string>
-    <string name="foto_5_descripcion">Tramo de la Gran Muralla China</string>
+    <string name="foto_5_titulo">Machu Picchu</string>
+    <string name="foto_5_descripcion">Ruinas de Machu Picchu</string>
 
     <string name="foto_6_titulo">Taj Mahal</string>
     <string name="foto_6_descripcion">Monumento del Taj Mahal</string>
 
-    <string name="foto_7_titulo">Petra</string>
-    <string name="foto_7_descripcion">Fachada del Tesoro (Al-Khazneh), tallada en la roca rosada de Petra, Jordania</string>
+    <string name="foto_7_titulo">Cristo Redentor</string>
+    <string name="foto_7_descripcion">Estatua del Cristo Redentor</string>
 
     <!-- Botones-->
 
