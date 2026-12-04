@@ -2,6 +2,7 @@
 
 package org.palomafp.p1_artspace_eduardo_vargas_adrian_alvarado
 
+import android.content.res.Configuration
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -24,6 +25,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
 import androidx.compose.runtime.remember
@@ -87,7 +89,7 @@ fun Galeria(modifier:Modifier=Modifier) {
     }
     //AMBOS: Llamadas a los componentes
     Column(
-        modifier=modifier.fillMaxSize(),
+        modifier=modifier.fillMaxSize().padding(bottom=16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ){
@@ -96,7 +98,8 @@ fun Galeria(modifier:Modifier=Modifier) {
         )
         MarcoImagen(
             imagen=imagen,
-            descripciones=descripcionesFotos[indiceActual]
+            descripciones=descripcionesFotos[indiceActual],
+            modifier=Modifier.weight(1f)
 
         )
         InfoImagen(
@@ -142,25 +145,27 @@ fun BarraTitulo(titulo:String,modifier:Modifier=Modifier){
 
 @Composable
 fun MarcoImagen(
-    imagen:Int,
+    imagen: Int,
     descripciones: Int,
-    modifier:Modifier=Modifier
-){
+    modifier: Modifier = Modifier
+) {
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp)
-            .height(320.dp)
-            .background(MaterialTheme.colorScheme.surfaceVariant)
-            .padding(12.dp),
+            .padding(horizontal = 24.dp),
         contentAlignment = Alignment.Center
     ) {
-        Image(
-            painter = painterResource(id = imagen),
-            contentDescription = stringResource(id = descripciones),
-            contentScale = ContentScale.Crop,
-            modifier = Modifier.fillMaxSize()
-        )
+        Surface(
+            shadowElevation = 8.dp,
+            color = MaterialTheme.colorScheme.surface
+        ) {
+            Image(
+                painter = painterResource(id = imagen),
+                contentDescription = stringResource(id = descripciones),
+                contentScale = ContentScale.Fit,
+                modifier = Modifier.padding(20.dp)
+            )
+        }
     }
 }
 
@@ -177,24 +182,33 @@ fun InfoImagen(
 ) {
     val tituloTexto = stringResource(id = tituloRes)
 
-    Column(
+    Surface(
         modifier = modifier
             .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.surfaceVariant)
-            .padding(16.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
+            .padding(horizontal = 24.dp),
+        shadowElevation = 4.dp,
+        color = MaterialTheme.colorScheme.secondaryContainer
     ) {
-        Text(
-            text = stringResource(R.string.titulo_con_anyo, tituloTexto, anyo),
-            fontSize = 20.sp,
-            fontWeight = FontWeight.Bold,
-            textAlign = TextAlign.Center
-        )
-        Spacer(modifier = Modifier.height(6.dp))
-        Text(
-            text = stringResource(R.string.contador_imagen, indiceActual + 1, total),
-            fontSize = 14.sp
-        )
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Text(
+                text = stringResource(R.string.titulo_con_anyo, tituloTexto, anyo),
+                fontSize = 20.sp,
+                fontWeight = FontWeight.Bold,
+                textAlign = TextAlign.Center,
+                color = MaterialTheme.colorScheme.onSecondaryContainer
+            )
+            Spacer(modifier = Modifier.height(6.dp))
+            Text(
+                text = stringResource(R.string.contador_imagen, indiceActual + 1, total),
+                fontSize = 14.sp,
+                color = MaterialTheme.colorScheme.onSecondaryContainer
+            )
+        }
     }
 }
 
@@ -207,7 +221,9 @@ fun PanelBotones(
     modifier: Modifier = Modifier
 ) {
     Column(
-        modifier = modifier.fillMaxWidth(),
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(horizontal = 24.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         Row(
@@ -249,10 +265,12 @@ fun PanelBotones(
 
 
 
-@Preview(showBackground = true)
+@Preview(showBackground = true,name="modo claro")
 @Composable
 fun GaleriaPreview() {
     P1_ArtSpace_eduardo_vargas_adrian_alvaradoTheme {
-        Galeria()
+        Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+            Galeria(modifier = Modifier.padding(innerPadding))
+        }
     }
 }
