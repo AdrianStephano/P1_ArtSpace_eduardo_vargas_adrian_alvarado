@@ -7,7 +7,6 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -16,15 +15,14 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
@@ -106,19 +104,18 @@ fun Galeria(modifier: Modifier = Modifier) {
         )
 
         // Bloque central: foto + info, centrados en el espacio disponible.
-        // El ancho máximo hace que la foto tenga el mismo tamaño en móvil y en tablet.
+        // La foto y la info miden lo mismo en móvil y en tablet (300 dp).
         Column(
             modifier = Modifier
                 .weight(1f)
-                .widthIn(max = 360.dp)
-                .padding(horizontal = 24.dp, vertical = 16.dp),
+                .fillMaxWidth()
+                .padding(vertical = 16.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
             MarcoImagen(
                 imagen = imagen,
-                descripciones = descripcionesFotos[indiceActual],
-                modifier = Modifier.weight(1f, fill = false)
+                descripciones = descripcionesFotos[indiceActual]
             )
             Spacer(modifier = Modifier.height(16.dp))
             InfoImagen(
@@ -138,10 +135,7 @@ fun Galeria(modifier: Modifier = Modifier) {
             onSiguiente = {
                 indiceActual = if (indiceActual == total - 1) 0 else indiceActual + 1
             },
-            onUltima = { indiceActual = total - 1 },
-            modifier = Modifier
-                .widthIn(max = 360.dp)
-                .padding(horizontal = 24.dp)
+            onUltima = { indiceActual = total - 1 }
         )
     }
 }
@@ -168,9 +162,12 @@ fun BarraTitulo(titulo: String, modifier: Modifier = Modifier) {
                 color = MaterialTheme.colorScheme.onSecondaryContainer
             )
         }
-        HorizontalDivider(
-            thickness = 2.dp,
-            color = MaterialTheme.colorScheme.primary
+        // Línea de separación bajo el título (sustituye al Divider)
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(2.dp)
+                .background(MaterialTheme.colorScheme.primary)
         )
     }
 }
@@ -181,12 +178,11 @@ fun MarcoImagen(
     descripciones: Int,
     modifier: Modifier = Modifier
 ) {
-    // Marco cuadrado: todas las fotos ocupan exactamente el mismo espacio
+    // Marco cuadrado de tamaño fijo: todas las fotos ocupan el mismo espacio
     Surface(
-        modifier = modifier.aspectRatio(1f),
+        modifier = modifier.size(300.dp),
         shadowElevation = 8.dp,
         shape = RoundedCornerShape(12.dp),
-        border = BorderStroke(2.dp, MaterialTheme.colorScheme.outline),
         color = MaterialTheme.colorScheme.surfaceVariant
     ) {
         Image(
@@ -213,10 +209,9 @@ fun InfoImagen(
     val tituloTexto = stringResource(id = tituloRes)
 
     Surface(
-        modifier = modifier.fillMaxWidth(),
+        modifier = modifier.width(300.dp),
         shadowElevation = 4.dp,
         shape = RoundedCornerShape(12.dp),
-        border = BorderStroke(1.5.dp, MaterialTheme.colorScheme.outline),
         color = MaterialTheme.colorScheme.secondaryContainer
     ) {
         Column(
@@ -253,8 +248,8 @@ fun PanelBotones(
     modifier: Modifier = Modifier
 ) {
     Row(
-        modifier = modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(6.dp)
+        modifier = modifier.width(300.dp),
+        horizontalArrangement = Arrangement.spacedBy(4.dp)
     ) {
         BotonGaleria(
             textoRes = R.string.boton_primera,
@@ -289,7 +284,7 @@ fun BotonGaleria(
     Button(
         onClick = onClick,
         shape = RoundedCornerShape(8.dp),
-        border = BorderStroke(1.5.dp, MaterialTheme.colorScheme.outline),
+        // Imprescindible: con el padding por defecto (24 dp por lado) el texto no cabe en 4 botones
         contentPadding = PaddingValues(horizontal = 4.dp, vertical = 8.dp),
         modifier = modifier
     ) {
