@@ -2,17 +2,16 @@
 
 package org.palomafp.p1_artspace_eduardo_vargas_adrian_alvarado
 
+import android.content.res.Configuration
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.tooling.preview.Preview
-import org.palomafp.p1_artspace_eduardo_vargas_adrian_alvarado.ui.theme.P1_ArtSpace_eduardo_vargas_adrian_alvaradoTheme
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -21,27 +20,32 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.ui.Modifier
-import androidx.compose.runtime.remember
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import org.palomafp.p1_artspace_eduardo_vargas_adrian_alvarado.ui.theme.P1_ArtSpace_eduardo_vargas_adrian_alvaradoTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -59,7 +63,7 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun Galeria(modifier: Modifier = Modifier) {
-    // Arrays y Estado principal
+    // Arrays y estado principal
     val titulosFotos = arrayOf(
         R.string.foto_1_titulo,
         R.string.foto_2_titulo,
@@ -94,19 +98,20 @@ fun Galeria(modifier: Modifier = Modifier) {
         modifier = modifier
             .fillMaxSize()
             .padding(bottom = 16.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.SpaceBetween
+        horizontalAlignment = Alignment.CenterHorizontally
     ) {
+        // Barra de título (ocupa todo el ancho)
         BarraTitulo(
             titulo = stringResource(R.string.galeria_titulo)
         )
 
-        // Bloque central: Foto + Texto pegados entre sí
+        // Bloque central: foto + info, centrados en el espacio disponible.
+        // El ancho máximo hace que la foto tenga el mismo tamaño en móvil y en tablet.
         Column(
             modifier = Modifier
                 .weight(1f)
-                .fillMaxWidth()
-                .padding(vertical = 12.dp),
+                .widthIn(max = 360.dp)
+                .padding(horizontal = 24.dp, vertical = 16.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
@@ -115,7 +120,7 @@ fun Galeria(modifier: Modifier = Modifier) {
                 descripciones = descripcionesFotos[indiceActual],
                 modifier = Modifier.weight(1f, fill = false)
             )
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(16.dp))
             InfoImagen(
                 tituloRes = titulosFotos[indiceActual],
                 anyo = anyos[indiceActual],
@@ -124,7 +129,7 @@ fun Galeria(modifier: Modifier = Modifier) {
             )
         }
 
-        // Bloque inferior: Botones siempre fijos en la base
+        // Bloque inferior: botones fijos en la base, con el mismo ancho que la foto
         PanelBotones(
             onPrimera = { indiceActual = 0 },
             onAnterior = {
@@ -133,28 +138,39 @@ fun Galeria(modifier: Modifier = Modifier) {
             onSiguiente = {
                 indiceActual = if (indiceActual == total - 1) 0 else indiceActual + 1
             },
-            onUltima = { indiceActual = total - 1 }
+            onUltima = { indiceActual = total - 1 },
+            modifier = Modifier
+                .widthIn(max = 360.dp)
+                .padding(horizontal = 24.dp)
         )
     }
 }
 
-//Eduardo: BarraTitulo() y MarcoImagen()
+// Eduardo: BarraTitulo() y MarcoImagen()
 
 @Composable
 fun BarraTitulo(titulo: String, modifier: Modifier = Modifier) {
-    Box(
-        modifier = modifier
-            .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.secondaryContainer)
-            .padding(vertical = 16.dp, horizontal = 16.dp),
-        contentAlignment = Alignment.Center
-    ) {
-        Text(
-            text = titulo,
-            style = MaterialTheme.typography.titleLarge,
-            fontWeight = FontWeight.Bold,
-            textAlign = TextAlign.Center,
-            color = MaterialTheme.colorScheme.onSecondaryContainer
+    Column(modifier = modifier.fillMaxWidth()) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(MaterialTheme.colorScheme.secondaryContainer)
+                .padding(vertical = 16.dp, horizontal = 16.dp),
+            contentAlignment = Alignment.Center
+        ) {
+            Text(
+                text = titulo,
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold,
+                fontFamily = FontFamily.Serif,
+                letterSpacing = 1.5.sp,
+                textAlign = TextAlign.Center,
+                color = MaterialTheme.colorScheme.onSecondaryContainer
+            )
+        }
+        HorizontalDivider(
+            thickness = 2.dp,
+            color = MaterialTheme.colorScheme.primary
         )
     }
 }
@@ -165,11 +181,12 @@ fun MarcoImagen(
     descripciones: Int,
     modifier: Modifier = Modifier
 ) {
+    // Marco cuadrado: todas las fotos ocupan exactamente el mismo espacio
     Surface(
-        modifier = modifier
-            .padding(horizontal = 24.dp)
-            .aspectRatio(1f),
+        modifier = modifier.aspectRatio(1f),
         shadowElevation = 8.dp,
+        shape = RoundedCornerShape(12.dp),
+        border = BorderStroke(2.dp, MaterialTheme.colorScheme.outline),
         color = MaterialTheme.colorScheme.surfaceVariant
     ) {
         Image(
@@ -183,8 +200,7 @@ fun MarcoImagen(
     }
 }
 
-
-//ADRIAN : InfoImagen y PanelBotones
+// Adrián: InfoImagen() y PanelBotones()
 
 @Composable
 fun InfoImagen(
@@ -197,29 +213,31 @@ fun InfoImagen(
     val tituloTexto = stringResource(id = tituloRes)
 
     Surface(
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(horizontal = 24.dp),
+        modifier = modifier.fillMaxWidth(),
         shadowElevation = 4.dp,
+        shape = RoundedCornerShape(12.dp),
+        border = BorderStroke(1.5.dp, MaterialTheme.colorScheme.outline),
         color = MaterialTheme.colorScheme.secondaryContainer
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(12.dp),
+                .padding(16.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text(
                 text = stringResource(R.string.titulo_con_anyo, tituloTexto, anyo),
-                fontSize = 18.sp,
+                fontSize = 20.sp,
                 fontWeight = FontWeight.Bold,
+                fontFamily = FontFamily.Serif,
                 textAlign = TextAlign.Center,
                 color = MaterialTheme.colorScheme.onSecondaryContainer
             )
-            Spacer(modifier = Modifier.height(4.dp))
+            Spacer(modifier = Modifier.height(6.dp))
             Text(
                 text = stringResource(R.string.contador_imagen, indiceActual + 1, total),
                 fontSize = 14.sp,
+                fontFamily = FontFamily.Monospace,
                 color = MaterialTheme.colorScheme.onSecondaryContainer
             )
         }
@@ -235,59 +253,78 @@ fun PanelBotones(
     modifier: Modifier = Modifier
 ) {
     Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(horizontal = 16.dp),
+        modifier = modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(6.dp)
     ) {
-        Button(
+        BotonGaleria(
+            textoRes = R.string.boton_primera,
             onClick = onPrimera,
             modifier = Modifier.weight(1f)
-        ) {
-            Text(
-                text = stringResource(R.string.boton_primera),
-                fontSize = 11.sp,
-                maxLines = 1
-            )
-        }
-        Button(
+        )
+        BotonGaleria(
+            textoRes = R.string.boton_anterior,
             onClick = onAnterior,
             modifier = Modifier.weight(1f)
-        ) {
-            Text(
-                text = stringResource(R.string.boton_anterior),
-                fontSize = 11.sp,
-                maxLines = 1
-            )
-        }
-        Button(
+        )
+        BotonGaleria(
+            textoRes = R.string.boton_siguiente,
             onClick = onSiguiente,
             modifier = Modifier.weight(1f)
-        ) {
-            Text(
-                text = stringResource(R.string.boton_siguiente),
-                fontSize = 11.sp,
-                maxLines = 1
-            )
-        }
-        Button(
+        )
+        BotonGaleria(
+            textoRes = R.string.boton_ultima,
             onClick = onUltima,
             modifier = Modifier.weight(1f)
-        ) {
-            Text(
-                text = stringResource(R.string.boton_ultima),
-                fontSize = 11.sp,
-                maxLines = 1
-            )
+        )
+    }
+}
+
+// Botón reutilizable para no repetir el mismo código cuatro veces
+@Composable
+fun BotonGaleria(
+    textoRes: Int,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Button(
+        onClick = onClick,
+        shape = RoundedCornerShape(8.dp),
+        border = BorderStroke(1.5.dp, MaterialTheme.colorScheme.outline),
+        contentPadding = PaddingValues(horizontal = 4.dp, vertical = 8.dp),
+        modifier = modifier
+    ) {
+        Text(
+            text = stringResource(textoRes),
+            fontSize = 12.sp,
+            fontWeight = FontWeight.Bold,
+            maxLines = 1
+        )
+    }
+}
+
+@Preview(showBackground = true, name = "Modo Claro")
+@Composable
+fun GaleriaPreview() {
+    P1_ArtSpace_eduardo_vargas_adrian_alvaradoTheme {
+        Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+            Galeria(modifier = Modifier.padding(innerPadding))
         }
     }
 }
 
-
-
-@Preview(showBackground = true,name="modo claro")
+@Preview(showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES, name = "Modo Oscuro")
 @Composable
-fun GaleriaPreview() {
+fun GaleriaDarkPreview() {
+    P1_ArtSpace_eduardo_vargas_adrian_alvaradoTheme {
+        Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+            Galeria(modifier = Modifier.padding(innerPadding))
+        }
+    }
+}
+
+@Preview(showBackground = true, device = "spec:width=1280dp,height=800dp,dpi=240", name = "Tablet")
+@Composable
+fun GaleriaTabletPreview() {
     P1_ArtSpace_eduardo_vargas_adrian_alvaradoTheme {
         Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
             Galeria(modifier = Modifier.padding(innerPadding))
